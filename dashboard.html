@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tableau de bord — Formations en design &amp; audiovisuel</title>
+  <meta name="description" content="Retrouvez vos formations en design et audiovisuel.">
+  <meta name="theme-color" content="#2E1FA3">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Montserrat:ital,wght@0,500;0,600;1,800;1,900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: light;
+      --indigo: #2E1FA3;
+      --violet: #6A3DDB;
+      --blue: #3F6BFF;
+      --blue-soft: #6CA8FF;
+      --mint: #2EF2C0;
+      --yellow: #F4E04D;
+      --navy: #14104A;
+      --white: #FFFFFF;
+      --paper: #F6F8FF;
+      --ink-soft: #4B4A73;
+      --line: rgba(20, 16, 74, 0.14);
+      --border: #C9D8FF;
+      --pad: clamp(32px, 4.5vw, 64px);
+      --radius: 12px;
+      --topbar-h: 72px;
+      --font-ui: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-hand: "Caveat Brush", cursive;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      background: var(--paper);
+      color: var(--navy);
+      font-family: var(--font-ui);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: var(--violet);
+      text-underline-offset: 3px;
+    }
+
+    ::selection {
+      background: var(--mint);
+      color: var(--navy);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--violet);
+      outline-offset: 3px;
+    }
+
+    button,
+    a,
+    input,
+    label {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100svh;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--border);
+      background: rgba(246, 248, 255, 0.92);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    .site-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+      max-width: 1200px;
+      height: var(--topbar-h);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 32px);
+    }
+
+    .site-header-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .site-nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      color: rgba(20, 16, 74, 0.68);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
+      text-decoration: none;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .site-nav-link:hover {
+      background: rgba(20, 16, 74, 0.06);
+      color: var(--navy);
+    }
+
+    .site-nav-link.is-active {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .nav-toggle-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-toggle-lines span {
+      display: block;
+      width: 16px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      min-width: 112px;
+      height: 36px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
+      text-decoration: none;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .logo:hover {
+      border-color: var(--mint);
+      background: rgba(46, 242, 192, 0.12);
+    }
+
+    .avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .avatar-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 4px 4px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--navy);
+      font: inherit;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .avatar-btn:hover {
+      border-color: var(--border);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--indigo), var(--violet));
+      color: var(--white);
+      font-size: 12px;
+      font-style: italic;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .avatar-name {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .avatar-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      z-index: 70;
+      min-width: 218px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 10px 24px rgba(20, 16, 74, 0.1);
+    }
+
+    .avatar-menu p {
+      margin: 8px 10px 6px;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }
+
+    .avatar-menu a {
+      display: block;
+      padding: 10px;
+      border-radius: 8px;
+      color: var(--violet);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+      text-decoration: none;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .avatar-menu a:hover {
+      background: rgba(106, 61, 219, 0.08);
+      color: var(--indigo);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      flex: 1;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      height: calc(100svh - var(--topbar-h));
+      padding: 24px;
+      overflow: hidden;
+      background: var(--navy);
+      color: var(--white);
+      position: sticky;
+      top: var(--topbar-h);
+    }
+
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sidebar-title {
+      margin: 0;
+      font-size: 24px;
+      font-style: italic;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+
+    .sidebar-close {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-height: 32px;
+      padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.75);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sidebar-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      margin: -6px 0 0;
+      padding: 4px 0;
+      color: rgba(255, 255, 255, 0.62);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      text-decoration: none;
+      transition: color 150ms ease;
+    }
+
+    .sidebar-back:hover {
+      color: var(--mint);
+    }
+
+    .sidebar-tabs {
+      display: none;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .sidebar-tab {
+      flex: 1;
+      min-height: 34px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.66);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .sidebar-tab:hover {
+      color: var(--white);
+    }
+
+    .sidebar-tab[aria-selected="true"] {
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    .sidebar-panel {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 18px;
+      min-height: 0;
+    }
+
+    .sidebar-chapters .chapter-list {
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+    }
+
+    .sidebar-chapters .chapter-item {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .sidebar-chapters .chapter-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+    }
+
+    .sidebar-chapters .chapter-item[aria-current="true"] {
+      background: rgba(46, 242, 192, 0.14);
+      color: var(--white);
+    }
+
+    .sidebar-chapters .chapter-time {
+      color: var(--mint);
+    }
+
+    .sidebar-chapters .chapter-item[aria-current="true"] .chapter-time {
+      color: var(--mint);
+    }
+
+    .sidebar-logout {
+      align-self: center;
+      padding: 2px 0;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 150ms ease;
+    }
+
+    .sidebar-logout:hover {
+      color: var(--mint);
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .search-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .search-input:hover {
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .search-input:focus {
+      border-color: var(--mint);
+      outline: 2px solid var(--violet);
+      outline-offset: 2px;
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .search-input::-webkit-search-cancel-button,
+    .search-input::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .video-list {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 0;
+      margin: 0;
+      padding: 0 2px 0 0;
+      overflow-y: auto;
+      list-style: none;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+    }
+
+    .video-item {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      column-gap: 12px;
+      row-gap: 8px;
+      align-items: center;
+      width: 100%;
+      padding: 10px;
+      border: 0;
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--white);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .video-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .video-item[aria-current="true"] {
+      background: rgba(46, 242, 192, 0.14);
+      box-shadow: inset 3px 0 0 var(--mint);
+    }
+
+    .thumb {
+      display: block;
+      width: 56px;
+      height: 40px;
+      border-radius: 8px;
+    }
+
+    .thumb-a {
+      background: linear-gradient(135deg, var(--indigo), var(--blue));
+    }
+
+    .thumb-b {
+      background: linear-gradient(135deg, var(--violet), var(--blue));
+    }
+
+    .thumb-c {
+      background: linear-gradient(135deg, var(--blue), var(--mint));
+    }
+
+    .thumb-d {
+      background: linear-gradient(135deg, var(--indigo), var(--violet));
+    }
+
+    .thumb-e {
+      background: linear-gradient(135deg, var(--violet), var(--mint));
+    }
+
+    .thumb-f {
+      background: linear-gradient(135deg, var(--blue), var(--violet));
+    }
+
+    .video-copy {
+      min-width: 0;
+    }
+
+    .video-name {
+      display: block;
+      overflow: hidden;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .video-meta {
+      display: block;
+      margin-top: 3px;
+      overflow: hidden;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: rgba(255, 255, 255, 0.6);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .video-item[aria-current="true"] .video-meta {
+      color: rgba(46, 242, 192, 0.9);
+    }
+
+    .video-progress {
+      grid-column: 1 / -1;
+      display: block;
+      height: 3px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .video-progress-fill {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--mint);
+      transition: width 150ms linear;
+    }
+
+    .list-empty {
+      padding: 16px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .sidebar-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: var(--radius);
+      background: var(--yellow);
+      color: var(--navy);
+      font-size: 14px;
+      font-style: italic;
+      font-weight: 800;
+      line-height: 1.2;
+      text-align: center;
+      text-decoration: none;
+      transition: filter 150ms ease, transform 150ms ease;
+    }
+
+    .sidebar-cta:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .mobile-library {
+      display: none;
+    }
+
+    .mobile-cta {
+      display: none;
+    }
+
+    .main {
+      min-width: 0;
+      padding: clamp(24px, 4vw, 48px);
+      background: var(--paper);
+    }
+
+    .main-inner {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .player {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      background:
+        radial-gradient(120% 90% at 8% 4%, rgba(108, 168, 255, 0.55) 0%, transparent 42%),
+        radial-gradient(100% 80% at 96% 2%, rgba(106, 61, 219, 0.92) 0%, transparent 50%),
+        radial-gradient(90% 70% at 78% 84%, rgba(46, 31, 163, 0.82) 0%, transparent 60%),
+        linear-gradient(135deg, #2E1FA3 0%, #6A3DDB 48%, #3F6BFF 100%);
+    }
+
+    .video-el {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: var(--navy);
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+
+    .video-el.has-video {
+      opacity: 1;
+    }
+
+    .player:fullscreen {
+      width: 100vw;
+      height: 100vh;
+      aspect-ratio: auto;
+      border-radius: 0;
+    }
+
+    .player:fullscreen .video-el {
+      object-fit: contain;
+    }
+
+    .player:fullscreen .player-controls {
+      padding: 20px 24px;
+    }
+
+    .player-grain {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      opacity: 0.18;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+
+    .play-btn {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: 50%;
+      display: grid;
+      place-items: center;
+      width: 84px;
+      height: 84px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--white);
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      transition: transform 150ms ease, background-color 150ms ease, opacity 150ms ease;
+    }
+
+    .play-btn::after {
+      content: "";
+      width: 0;
+      height: 0;
+      margin-left: 5px;
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+      border-left: 18px solid var(--indigo);
+    }
+
+    .play-btn:hover {
+      background: var(--mint);
+      transform: translate(-50%, -50%) scale(1.04);
+    }
+
+    .player.is-playing .play-btn {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .player-controls {
+      position: absolute;
+      z-index: 3;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      background: linear-gradient(to top, rgba(20, 16, 74, 0.86), rgba(20, 16, 74, 0));
+    }
+
+    .control-btn {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .control-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .control-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .player-controls button:focus-visible,
+    .player-controls input:focus-visible,
+    .player-controls select:focus-visible {
+      outline: 2px solid var(--mint);
+      outline-offset: 2px;
+    }
+
+    .icon-play {
+      width: 0;
+      height: 0;
+      margin-left: 2px;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      border-left: 9px solid currentColor;
+    }
+
+    .icon-pause {
+      display: none;
+      width: 10px;
+      height: 12px;
+      border-right: 3px solid currentColor;
+      border-left: 3px solid currentColor;
+    }
+
+    .player.is-playing .icon-play {
+      display: none;
+    }
+
+    .player.is-playing .icon-pause {
+      display: block;
+    }
+
+    .time {
+      flex-shrink: 0;
+      min-width: 78px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.85);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .seek-range {
+      flex: 1 1 150px;
+      height: 20px;
+      margin: 0;
+      background: transparent;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .seek-range::-webkit-slider-runnable-track {
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(to right, var(--mint) 0 var(--progress, 0%), rgba(255, 255, 255, 0.28) var(--progress, 0%) 100%);
+    }
+
+    .seek-range::-webkit-slider-thumb {
+      width: 12px;
+      height: 12px;
+      margin-top: -4.5px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--white);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .seek-range::-moz-range-track {
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .seek-range::-moz-range-progress {
+      height: 3px;
+      border-radius: 999px;
+      background: var(--mint);
+    }
+
+    .seek-range::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--white);
+    }
+
+    .volume-range {
+      width: 72px;
+      height: 20px;
+      margin: 0;
+      background: transparent;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .volume-range::-webkit-slider-runnable-track {
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .volume-range::-webkit-slider-thumb {
+      width: 9px;
+      height: 9px;
+      margin-top: -3px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.7);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .volume-range::-moz-range-track {
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .volume-range::-moz-range-progress {
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .volume-range::-moz-range-thumb {
+      width: 9px;
+      height: 9px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .speed-select {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      background-image: none;
+      color: var(--white);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+      text-align: center;
+      text-align-last: center;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .speed-select:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .speed-select::-ms-expand {
+      display: none;
+    }
+
+    .speed-select option {
+      color: var(--navy);
+      background: var(--white);
+    }
+
+    .volume-off {
+      display: none;
+    }
+
+    #mute-toggle.is-muted .volume-on {
+      display: none;
+    }
+
+    #mute-toggle.is-muted .volume-off {
+      display: block;
+    }
+
+    .watch-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .chapters {
+      display: flex;
+      flex-direction: column;
+      align-self: start;
+      height: auto;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .chapters-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-style: italic;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .chapter-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink-soft);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .chapter-item:hover {
+      background: rgba(20, 16, 74, 0.045);
+      color: var(--navy);
+    }
+
+    .chapter-item[aria-current="true"] {
+      background: rgba(46, 242, 192, 0.16);
+      color: var(--navy);
+    }
+
+    .chapter-time {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--violet);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chapter-item[aria-current="true"] .chapter-time {
+      font-weight: 700;
+      color: var(--indigo);
+    }
+
+    .chapter-label {
+      flex: 1;
+      min-width: 0;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .chapter-item[aria-current="true"] .chapter-label {
+      font-weight: 800;
+    }
+
+    .video-details {
+      margin-top: 40px;
+    }
+
+    .video-content {
+      margin-top: 28px;
+    }
+
+    .video-title {
+      margin: 0 0 14px;
+      font-size: clamp(30px, 4vw, 46px);
+      font-style: italic;
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+      color: var(--navy);
+      text-wrap: balance;
+    }
+
+    .video-title .mark {
+      position: relative;
+      z-index: 0;
+      display: inline-block;
+    }
+
+    .video-title .mark::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      right: -0.03em;
+      bottom: 0.08em;
+      left: -0.03em;
+      height: 0.2em;
+      background: var(--mint);
+      transform: skewX(-8deg);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 12px;
+      margin: 0 0 18px;
+    }
+
+    .software-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .meta-text {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--ink-soft);
+    }
+
+    .meta-sep {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+
+    .description {
+      max-width: 62ch;
+      margin: 0 0 24px;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      text-wrap: pretty;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid var(--violet);
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--violet);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(106, 61, 219, 0.08);
+      color: var(--indigo);
+    }
+
+    .empty-state {
+      display: grid;
+      place-items: center;
+      min-height: min(62vh, 560px);
+    }
+
+    .empty-card {
+      width: min(100%, 560px);
+      padding: clamp(28px, 5vw, 48px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.72);
+      text-align: center;
+    }
+
+    .empty-title {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 3vw, 36px);
+      font-style: italic;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--navy);
+      text-wrap: balance;
+    }
+
+    .empty-text {
+      max-width: 38ch;
+      margin: 0 auto 24px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      text-wrap: pretty;
+    }
+
+    .empty-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: var(--radius);
+      background: var(--yellow);
+      color: var(--navy);
+      font-size: 13px;
+      font-style: italic;
+      font-weight: 800;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: filter 150ms ease, transform 150ms ease;
+    }
+
+    .empty-cta:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(20, 16, 74, 0.48);
+    }
+
+    @media (max-width: 1200px) {
+      .watch-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .seek-range {
+        order: -1;
+        flex-basis: 100%;
+      }
+
+      .volume-range,
+      #mute-toggle,
+      .speed-select {
+        display: none;
+      }
+
+      .player-controls {
+        gap: 6px;
+        padding: 10px 10px 12px;
+      }
+
+      .time {
+        min-width: 70px;
+        font-size: 10px;
+      }
+
+      .control-btn {
+        width: 32px;
+        height: 32px;
+      }
+
+      .speed-select {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        font-size: 10px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      :root {
+        --topbar-h: 64px;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 80;
+        width: min(320px, 86vw);
+        height: 100svh;
+        visibility: hidden;
+        transform: translateX(-100%);
+        transition: transform 200ms ease, visibility 200ms ease;
+      }
+
+      .sidebar.is-open {
+        visibility: visible;
+        transform: translateX(0);
+      }
+
+      .sidebar-close,
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .sidebar-tabs {
+        display: flex;
+      }
+
+      .scrim {
+        z-index: 70;
+      }
+
+      .desktop-nav {
+        display: none;
+      }
+
+      .logo {
+        padding: 0 10px;
+      }
+
+      .avatar-name {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .site-header-inner {
+        padding: 0 20px;
+      }
+
+      .main {
+        padding: 16px 16px 36px;
+      }
+
+      .video-content {
+        margin-top: 0;
+      }
+
+      .video-content:not([hidden]) {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .watch-grid {
+        display: contents;
+      }
+
+      .player {
+        order: 1;
+        position: sticky;
+        top: var(--topbar-h);
+        z-index: 20;
+        width: calc(100% + 32px);
+        margin-left: -16px;
+        margin-right: -16px;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .video-details {
+        display: contents;
+      }
+
+      .video-title {
+        order: 2;
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-wrap: nowrap;
+      }
+
+      .meta-row {
+        order: 3;
+        width: 100%;
+        margin: 0;
+      }
+
+      .description {
+        order: 4;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+      }
+
+      .chapters {
+        order: 5;
+        align-self: stretch;
+        margin-bottom: 8px;
+      }
+
+      .mobile-library {
+        display: block;
+        order: 6;
+      }
+
+      .mobile-cta {
+        display: flex;
+        order: 7;
+        width: 100%;
+      }
+
+      .mobile-library-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .mobile-library-title {
+        margin: 0;
+        font-size: 20px;
+        font-style: italic;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: var(--navy);
+      }
+
+      .mobile-library-link {
+        flex-shrink: 0;
+        padding: 2px 0;
+        border: 0;
+        background: transparent;
+        color: var(--indigo);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.4;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+
+      .mobile-video-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        list-style: none;
+      }
+
+      .mobile-video-list > li {
+        display: block;
+        width: 100%;
+      }
+
+      .mobile-video-list .video-item {
+        display: grid;
+        grid-template-columns: 120px minmax(0, 1fr);
+        column-gap: 12px;
+        row-gap: 8px;
+        align-items: center;
+        width: 100%;
+        padding: 8px;
+        border: 2px solid transparent;
+        border-radius: 12px;
+        background: transparent;
+        color: var(--navy);
+      }
+
+      .mobile-video-list .video-item:hover {
+        background: rgba(20, 16, 74, 0.045);
+      }
+
+      .mobile-video-list .video-item[aria-current="true"] {
+        background: rgba(46, 242, 192, 0.12);
+        border-color: var(--mint);
+        box-shadow: none;
+      }
+
+      .mobile-video-list .video-item:focus-visible {
+        outline-offset: -3px;
+      }
+
+      .mobile-video-list .thumb {
+        width: 120px;
+        height: 68px;
+        border-radius: 10px;
+      }
+
+      .mobile-video-list .video-copy {
+        padding: 0;
+      }
+
+      .mobile-video-list .video-name {
+        font-size: 14px;
+      }
+
+      .mobile-video-list .video-meta {
+        margin-top: 4px;
+        font-size: 11px;
+        color: var(--ink-soft);
+      }
+
+      .mobile-video-list .video-item[aria-current="true"] .video-meta {
+        color: var(--ink-soft);
+      }
+
+      .mobile-video-list .video-progress {
+        margin: 0;
+        background: rgba(20, 16, 74, 0.1);
+      }
+
+      .mobile-video-list .video-item[aria-current="true"] .video-progress {
+        background: rgba(46, 242, 192, 0.18);
+      }
+
+      .mobile-video-list .list-empty {
+        padding: 16px 0;
+        color: var(--ink-soft);
+      }
+
+      .empty-state {
+        min-height: calc(100svh - var(--topbar-h) - 56px);
+      }
+
+      body.drawer-open {
+        overflow: hidden;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        min-width: 96px;
+        padding: 0 10px;
+      }
+
+      .sidebar {
+        width: min(320px, 92vw);
+      }
+
+      .play-btn {
+        top: 35%;
+        width: 48px;
+        height: 48px;
+      }
+
+      .play-btn::after {
+        border-top-width: 7px;
+        border-bottom-width: 7px;
+        border-left-width: 10px;
+      }
+
+      .player-controls {
+        padding: 10px 10px 12px;
+      }
+
+      .time {
+        font-size: 10px;
+      }
+
+      .chapters {
+        padding: 14px;
+      }
+
+      .empty-card {
+        padding: 28px 20px;
+      }
+    }
+
+    @media (max-width: 419.98px) {
+      .site-header-inner {
+        gap: 8px;
+      }
+
+      .header-actions {
+        gap: 6px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="site-header-left">
+          <a class="logo" href="accueil.html">LOGO</a>
+          <nav class="desktop-nav" aria-label="Navigation principale">
+            <a class="site-nav-link" href="bibliotheque.html">Bibliothèque</a>
+            <a class="site-nav-link is-active" href="dashboard.html" aria-current="page">Tableau de bord</a>
+          </nav>
+        </div>
+
+        <div class="header-actions">
+          <div class="avatar-wrap">
+            <button class="avatar-btn" id="avatar-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="avatar-menu">
+              <span class="avatar" aria-hidden="true">LA</span>
+              <span class="avatar-name">Landry</span>
+            </button>
+
+            <div class="avatar-menu" id="avatar-menu" hidden>
+              <p>Connecté en tant que Landry</p>
+              <a href="bibliotheque.html">Ma bibliothèque</a>
+              <a href="accueil.html">Accueil</a>
+              <a href="index.html">Se déconnecter</a>
+            </div>
+          </div>
+
+          <button class="menu-btn" id="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Ouvrir mes vidéos">
+            <span class="nav-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="scrim" id="scrim" hidden></div>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar" aria-label="Mes vidéos">
+        <a class="sidebar-back" href="bibliotheque.html">← Bibliothèque</a>
+
+        <div class="sidebar-head">
+          <h2 class="sidebar-title">Mes vidéos</h2>
+          <button class="sidebar-close" id="sidebar-close" type="button">Fermer</button>
+        </div>
+
+        <div class="sidebar-tabs" role="tablist" aria-label="Sections">
+          <button class="sidebar-tab" id="tab-videos" type="button" role="tab" aria-selected="true" aria-controls="sidebar-panel-videos">Vidéos</button>
+          <button class="sidebar-tab" id="tab-chapters" type="button" role="tab" aria-selected="false" aria-controls="sidebar-panel-chapters">Chapitres</button>
+        </div>
+
+        <div class="sidebar-panel" id="sidebar-panel-videos">
+          <div class="search-wrap">
+            <label class="sr-only" for="video-search">Rechercher une vidéo</label>
+            <input class="search-input" id="video-search" type="search" placeholder="Rechercher une vidéo" autocomplete="off">
+          </div>
+
+          <ul class="video-list" id="video-list"></ul>
+        </div>
+
+        <div class="sidebar-panel sidebar-chapters" id="sidebar-panel-chapters" hidden>
+          <ol class="chapter-list" id="side-chapter-list"></ol>
+        </div>
+
+        <a class="sidebar-cta" href="https://wa.me/261343139481" target="_blank" rel="noopener">Demander une vidéo</a>
+        <a class="sidebar-logout" href="index.html">Se déconnecter</a>
+      </aside>
+
+      <main class="main" aria-label="Espace de formation">
+        <div class="main-inner">
+          <section class="video-content" id="video-content">
+            <div class="watch-grid">
+              <div class="player" id="player" role="region" aria-label="Lecteur vidéo">
+                <video class="video-el" id="video-el" playsinline preload="metadata"></video>
+                <div class="player-grain" aria-hidden="true"></div>
+                <button class="play-btn" id="play-btn" type="button" aria-label="Lire la vidéo"></button>
+                <div class="player-controls">
+                  <button class="control-btn" id="play-toggle" type="button" aria-label="Lecture ou pause">
+                    <span class="icon-play" aria-hidden="true"></span>
+                    <span class="icon-pause" aria-hidden="true"></span>
+                  </button>
+                  <span class="time" id="player-time">00:00 / 00:00</span>
+                  <input class="seek-range" id="seek-range" type="range" min="0" max="100" value="0" step="0.1" aria-label="Progression de la vidéo">
+                  <button class="control-btn" id="mute-toggle" type="button" aria-label="Couper le son">
+                    <span class="volume-on" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+                    </span>
+                    <span class="volume-off" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 5"/><path d="m21 9-5 5"/></svg>
+                    </span>
+                  </button>
+                  <input class="volume-range" id="volume-range" type="range" min="0" max="1" value="1" step="0.05" aria-label="Volume">
+                  <select class="speed-select" id="speed-select" aria-label="Vitesse de lecture">
+                    <option value="0.75">0.75x</option>
+                    <option value="1" selected>1x</option>
+                    <option value="1.25">1.25x</option>
+                    <option value="1.5">1.5x</option>
+                    <option value="2">2x</option>
+                  </select>
+                  <button class="control-btn" id="fullscreen-btn" type="button" aria-label="Plein écran">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <aside class="chapters" aria-label="Chapitres de la vidéo">
+                <h2 class="chapters-title">Chapitres</h2>
+                <ol class="chapter-list" id="chapter-list"></ol>
+              </aside>
+            </div>
+
+            <div class="video-details">
+              <h1 class="video-title" id="video-title">Colorer un <span class="mark">texte</span></h1>
+
+              <div class="meta-row">
+                <span class="software-pill" id="video-software">Photoshop</span>
+                <span class="meta-text" id="video-duration">12 min</span>
+                <span class="meta-sep" aria-hidden="true"></span>
+                <span class="meta-text" id="video-date">Ajoutée le 12 oct. 2026</span>
+              </div>
+
+              <p class="description" id="video-description">Une méthode simple pour colorer un texte proprement dans Photoshop, sans perdre la qualité du calque ni le contrôle des teintes.</p>
+            </div>
+
+            <section class="mobile-library" aria-labelledby="mobile-library-title">
+              <div class="mobile-library-head">
+                <h2 class="mobile-library-title" id="mobile-library-title">Mes vidéos</h2>
+                <button class="mobile-library-link" id="mobile-library-all" type="button" aria-controls="sidebar">Voir tout</button>
+              </div>
+              <ul class="mobile-video-list" id="mobile-video-list"></ul>
+            </section>
+
+            <a class="sidebar-cta mobile-cta" href="https://wa.me/261343139481" target="_blank" rel="noopener">Demander une vidéo</a>
+          </section>
+
+          <section class="empty-state" id="empty-state" hidden>
+            <div class="empty-card">
+              <h2 class="empty-title">Aucune vidéo pour le moment.</h2>
+              <p class="empty-text">La bibliothèque se remplira dès qu’une nouvelle vidéo sera publiée. En attendant, vous pouvez contacter le formateur.</p>
+              <a class="empty-cta" href="https://wa.me/261343139481" target="_blank" rel="noopener">Contacter le formateur</a>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const videos = [
+      {
+        id: "colorer-un-texte",
+        title: "Colorer un texte",
+        software: "Photoshop",
+        duration: "12 min",
+        time: "12:00",
+        date: "12 oct. 2026",
+        description: "Une méthode simple pour colorer un texte proprement dans Photoshop, sans perdre la qualité du calque ni le contrôle des teintes.",
+        tone: "a",
+        src: "videos/colorer-un-texte.mp4",
+        progress: 0.42,
+        resumeAt: 300,
+        chapters: [
+          { time: 0, label: "Introduction" },
+          { time: 45, label: "Préparer le calque" },
+          { time: 180, label: "Choisir la teinte" },
+          { time: 390, label: "Appliquer la couleur" },
+          { time: 600, label: "Finitions" }
+        ]
+      },
+      {
+        id: "masque-de-calque",
+        title: "Masque de calque",
+        software: "Photoshop",
+        duration: "9 min",
+        time: "09:00",
+        date: "9 oct. 2026",
+        description: "Comprendre le masque de calque et l’utiliser pour isoler, corriger ou composer une image sans abîmer les pixels d’origine.",
+        tone: "b",
+        src: "videos/masque-de-calque.mp4",
+        progress: 0.18,
+        resumeAt: 90,
+        chapters: [
+          { time: 0, label: "Principe du masque" },
+          { time: 60, label: "Créer le masque" },
+          { time: 180, label: "Peindre sur le masque" },
+          { time: 360, label: "Corriger les bords" },
+          { time: 480, label: "Récapitulatif" }
+        ]
+      },
+      {
+        id: "etalonnage-de-base",
+        title: "Étalonnage de base",
+        software: "Premiere Pro",
+        duration: "18 min",
+        time: "18:00",
+        date: "6 oct. 2026",
+        description: "Les premiers réglages d’étalonnage dans Premiere Pro pour donner une unité de couleur à vos images et garder un rendu naturel.",
+        tone: "c",
+        src: "videos/etalonnage-de-base.mp4",
+        progress: 0,
+        resumeAt: 0,
+        chapters: [
+          { time: 0, label: "Objectif de l’étalonnage" },
+          { time: 120, label: "Balance des blancs" },
+          { time: 300, label: "Travailler les courbes" },
+          { time: 600, label: "Couleur créative" },
+          { time: 900, label: "Contrôle avant export" }
+        ]
+      },
+      {
+        id: "export-pour-le-web",
+        title: "Export pour le web",
+        software: "Premiere Pro",
+        duration: "7 min",
+        time: "07:00",
+        date: "3 oct. 2026",
+        description: "Les bons réglages d’export pour le web : format, résolution, poids du fichier et compatibilité avec les plateformes.",
+        tone: "d",
+        src: "videos/export-pour-le-web.mp4",
+        progress: 1,
+        resumeAt: 0,
+        chapters: [
+          { time: 0, label: "Choisir le format" },
+          { time: 90, label: "Régler la résolution" },
+          { time: 210, label: "Maîtriser le poids" },
+          { time: 330, label: "Vérifier le rendu" }
+        ]
+      },
+      {
+        id: "titre-anime-simple",
+        title: "Titre animé simple",
+        software: "After Effects",
+        duration: "15 min",
+        time: "15:00",
+        date: "30 sept. 2026",
+        description: "Créer un titre animé lisible et élégant dans After Effects, avec une animation courte et facile à réutiliser.",
+        tone: "e",
+        src: "videos/titre-anime-simple.mp4",
+        progress: 0.07,
+        resumeAt: 60,
+        chapters: [
+          { time: 0, label: "Mise en page" },
+          { time: 120, label: "Animer le titre" },
+          { time: 360, label: "Régler le timing" },
+          { time: 600, label: "Finitions" },
+          { time: 780, label: "Rendu final" }
+        ]
+      },
+      {
+        id: "retouche-de-portrait",
+        title: "Retouche de portrait",
+        software: "Photoshop",
+        duration: "21 min",
+        time: "21:00",
+        date: "27 sept. 2026",
+        description: "Retoucher un portrait avec subtilité : peau, lumière et détails, en gardant l’expression et la matière de l’image.",
+        tone: "f",
+        src: "videos/retouche-de-portrait.mp4",
+        progress: 0,
+        resumeAt: 0,
+        chapters: [
+          { time: 0, label: "Analyser le portrait" },
+          { time: 180, label: "Travailler la peau" },
+          { time: 480, label: "Régler la lumière" },
+          { time: 840, label: "Affiner les détails" },
+          { time: 1080, label: "Finalisation" }
+        ]
+      }
+    ];
+
+    const listEl = document.getElementById("video-list");
+    const searchEl = document.getElementById("video-search");
+    const contentEl = document.getElementById("video-content");
+    const emptyEl = document.getElementById("empty-state");
+    const titleEl = document.getElementById("video-title");
+    const softwareEl = document.getElementById("video-software");
+    const durationEl = document.getElementById("video-duration");
+    const dateEl = document.getElementById("video-date");
+    const descriptionEl = document.getElementById("video-description");
+    const timeEl = document.getElementById("player-time");
+    const playBtn = document.getElementById("play-btn");
+    const playerEl = document.getElementById("player");
+    const videoEl = document.getElementById("video-el");
+    const playToggle = document.getElementById("play-toggle");
+    const seekRange = document.getElementById("seek-range");
+    const volumeRange = document.getElementById("volume-range");
+    const muteToggle = document.getElementById("mute-toggle");
+    const speedSelect = document.getElementById("speed-select");
+    const fullscreenBtn = document.getElementById("fullscreen-btn");
+    const chapterList = document.getElementById("chapter-list");
+    const sideChapterList = document.getElementById("side-chapter-list");
+    const tabVideos = document.getElementById("tab-videos");
+    const tabChapters = document.getElementById("tab-chapters");
+    const panelVideos = document.getElementById("sidebar-panel-videos");
+    const panelChapters = document.getElementById("sidebar-panel-chapters");
+
+    const requestedVideoId = new URLSearchParams(window.location.search).get("video");
+    const hasRequestedVideo = requestedVideoId && videos.some((video) => video.id === requestedVideoId);
+
+    let activeId = hasRequestedVideo ? requestedVideoId : (videos.length ? videos[0].id : null);
+    let query = "";
+    let pendingSeek = null;
+
+    const normalize = (value) => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+    function getFilteredVideos() {
+      const needle = normalize(query.trim());
+      if (!needle) return videos;
+      return videos.filter((video) => normalize(video.title).includes(needle));
+    }
+
+    function showEmpty() {
+      contentEl.hidden = true;
+      emptyEl.hidden = false;
+      videoEl.pause();
+    }
+
+    function formatTime(value) {
+      const total = Math.max(0, Math.floor(Number(value) || 0));
+      const minutes = Math.floor(total / 60);
+      const seconds = total % 60;
+      return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+    }
+
+    function parseTime(value) {
+      const [minutes, seconds] = String(value || "0:0").split(":").map(Number);
+      return (minutes || 0) * 60 + (seconds || 0);
+    }
+
+    function getActiveVideo() {
+      return videos.find((item) => item.id === activeId) || null;
+    }
+
+    function getDuration() {
+      const video = getActiveVideo();
+      if (Number.isFinite(videoEl.duration) && videoEl.duration > 0) return videoEl.duration;
+      return video ? parseTime(video.time) : 0;
+    }
+
+    function updateSidebarProgress(fraction) {
+      const video = getActiveVideo();
+      if (!video) return;
+
+      if (Number.isFinite(fraction)) {
+        video.progress = fraction >= 0.98 ? 1 : fraction;
+        video.resumeAt = fraction >= 0.98 ? 0 : videoEl.currentTime;
+      }
+
+      const fill = listEl.querySelector(`.video-item[data-id="${activeId}"] .video-progress-fill`);
+      if (fill) fill.style.width = `${Math.round((video.progress || 0) * 100)}%`;
+    }
+
+    function updateTime() {
+      const duration = getDuration();
+      const current = videoEl.readyState > 0 ? videoEl.currentTime : (pendingSeek || 0);
+      const fraction = duration ? Math.min(1, current / duration) : 0;
+
+      timeEl.textContent = `${formatTime(current)} / ${formatTime(duration)}`;
+      seekRange.max = duration || 100;
+      seekRange.value = current;
+      seekRange.style.setProperty("--progress", `${fraction * 100}%`);
+    }
+
+    function updateActiveChapter() {
+      const video = getActiveVideo();
+      if (!video) return;
+
+      const current = videoEl.readyState > 0 ? videoEl.currentTime : (pendingSeek || 0);
+      let activeIndex = 0;
+
+      video.chapters.forEach((chapter, index) => {
+        if (current >= chapter.time) activeIndex = index;
+      });
+
+      chapterList.querySelectorAll(".chapter-item").forEach((item, index) => {
+        item.setAttribute("aria-current", index === activeIndex ? "true" : "false");
+      });
+
+      if (sideChapterList) {
+        sideChapterList.querySelectorAll(".chapter-item").forEach((item, index) => {
+          item.setAttribute("aria-current", index === activeIndex ? "true" : "false");
+        });
+      }
+    }
+
+    function renderChapters(video) {
+      chapterList.innerHTML = "";
+      if (sideChapterList) sideChapterList.innerHTML = "";
+
+      video.chapters.forEach((chapter) => {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "chapter-item";
+        button.dataset.time = chapter.time;
+        button.innerHTML = `
+          <span class="chapter-time">${formatTime(chapter.time)}</span>
+          <span class="chapter-label">${chapter.label}</span>
+        `;
+
+        item.appendChild(button);
+        chapterList.appendChild(item);
+
+        if (sideChapterList) {
+          sideChapterList.appendChild(item.cloneNode(true));
+        }
+      });
+
+      updateActiveChapter();
+    }
+
+    function renderMain() {
+      const video = getActiveVideo();
+
+      if (!video) {
+        showEmpty();
+        return;
+      }
+
+      contentEl.hidden = false;
+      emptyEl.hidden = true;
+
+      const words = video.title.split(" ");
+      const lastWord = words.pop();
+
+      titleEl.innerHTML = `${words.join(" ")} <span class="mark">${lastWord}</span>`;
+      softwareEl.textContent = video.software;
+      durationEl.textContent = video.duration;
+      dateEl.textContent = `Ajoutée le ${video.date}`;
+      descriptionEl.textContent = video.description;
+      playBtn.setAttribute("aria-label", `Lire ${video.title}`);
+      renderChapters(video);
+
+      const isNewSource = videoEl.dataset.src !== video.src;
+      if (isNewSource) {
+        videoEl.dataset.src = video.src;
+        videoEl.src = video.src;
+        videoEl.classList.remove("has-video");
+        playerEl.classList.remove("is-playing");
+        pendingSeek = video.resumeAt || 0;
+        seekRange.value = 0;
+        seekRange.style.setProperty("--progress", "0%");
+        videoEl.load();
+      }
+
+      updateTime();
+      updateActiveChapter();
+    }
+
+    function renderList() {
+      const filtered = getFilteredVideos();
+      listEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<li class="list-empty">${videos.length ? "Aucune vidéo ne correspond à cette recherche." : "Aucune vidéo pour le moment."}</li>`;
+        showEmpty();
+        return;
+      }
+
+      if (!filtered.some((video) => video.id === activeId)) {
+        activeId = filtered[0].id;
+      }
+
+      filtered.forEach((video) => {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "video-item";
+        button.dataset.id = video.id;
+        button.setAttribute("aria-current", video.id === activeId ? "true" : "false");
+        button.innerHTML = `
+          <span class="thumb thumb-${video.tone}" aria-hidden="true"></span>
+          <span class="video-copy">
+            <span class="video-name">${video.title}</span>
+            <span class="video-meta">${video.software} · ${video.duration}</span>
+          </span>
+          <span class="video-progress" aria-hidden="true">
+            <span class="video-progress-fill" style="width: ${Math.round((video.progress || 0) * 100)}%"></span>
+          </span>
+        `;
+
+        item.appendChild(button);
+        listEl.appendChild(item);
+      });
+
+      renderMain();
+    }
+
+    listEl.addEventListener("click", (event) => {
+      const button = event.target.closest(".video-item");
+      if (!button) return;
+
+      activeId = button.dataset.id;
+      renderList();
+      closeDrawer();
+    });
+
+    searchEl.addEventListener("input", (event) => {
+      query = event.target.value;
+      renderList();
+    });
+
+    function togglePlay() {
+      if (!videoEl.src) return;
+      if (videoEl.paused) {
+        videoEl.play().catch(() => {});
+      } else {
+        videoEl.pause();
+      }
+    }
+
+    function syncPlayState() {
+      const playing = !videoEl.paused;
+      const centerHadFocus = document.activeElement === playBtn;
+
+      playerEl.classList.toggle("is-playing", playing);
+      const label = playing ? "Mettre en pause" : "Lire la vidéo";
+      playBtn.setAttribute("aria-label", label);
+      playToggle.setAttribute("aria-label", label);
+
+      if (playing && centerHadFocus) {
+        playToggle.focus({ preventScroll: true });
+      }
+    }
+
+    function syncVolumeUI() {
+      const muted = videoEl.muted || videoEl.volume === 0;
+      muteToggle.classList.toggle("is-muted", muted);
+      muteToggle.setAttribute("aria-label", muted ? "Activer le son" : "Couper le son");
+      volumeRange.value = muted ? 0 : videoEl.volume;
+    }
+
+    function toggleMute() {
+      videoEl.muted = !videoEl.muted;
+      if (!videoEl.muted && videoEl.volume === 0) videoEl.volume = 1;
+      syncVolumeUI();
+    }
+
+    function seekBy(delta) {
+      if (videoEl.readyState === 0) return;
+      const duration = getDuration();
+      videoEl.currentTime = Math.min(Math.max(0, videoEl.currentTime + delta), duration);
+      updateTime();
+      updateActiveChapter();
+    }
+
+    function toggleFullscreen() {
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+        return;
+      }
+
+      if (playerEl.requestFullscreen) {
+        playerEl.requestFullscreen().catch(() => {});
+      } else if (videoEl.webkitEnterFullscreen) {
+        videoEl.webkitEnterFullscreen();
+      }
+    }
+
+    playBtn.addEventListener("click", togglePlay);
+    playToggle.addEventListener("click", togglePlay);
+    videoEl.addEventListener("click", togglePlay);
+
+    seekRange.addEventListener("input", () => {
+      if (videoEl.readyState === 0) return;
+      videoEl.currentTime = Number(seekRange.value);
+      updateTime();
+      updateActiveChapter();
+      const duration = getDuration();
+      updateSidebarProgress(duration ? Math.min(1, videoEl.currentTime / duration) : 0);
+    });
+
+    volumeRange.addEventListener("input", () => {
+      videoEl.volume = Number(volumeRange.value);
+      videoEl.muted = videoEl.volume === 0;
+      syncVolumeUI();
+    });
+
+    muteToggle.addEventListener("click", toggleMute);
+    fullscreenBtn.addEventListener("click", toggleFullscreen);
+    document.addEventListener("fullscreenchange", () => {
+      fullscreenBtn.setAttribute("aria-label", document.fullscreenElement ? "Quitter le plein écran" : "Plein écran");
+    });
+
+    speedSelect.addEventListener("change", () => {
+      videoEl.playbackRate = Number(speedSelect.value);
+    });
+
+    function jumpToChapter(time) {
+      const video = getActiveVideo();
+      if (video) video.resumeAt = time;
+
+      if (videoEl.readyState > 0) {
+        videoEl.currentTime = time;
+        updateTime();
+      } else {
+        pendingSeek = time;
+        updateTime();
+      }
+
+      updateActiveChapter();
+    }
+
+    chapterList.addEventListener("click", (event) => {
+      const button = event.target.closest(".chapter-item");
+      if (!button) return;
+
+      jumpToChapter(Number(button.dataset.time));
+    });
+
+    if (sideChapterList) {
+      sideChapterList.addEventListener("click", (event) => {
+        const button = event.target.closest(".chapter-item");
+        if (!button) return;
+
+        jumpToChapter(Number(button.dataset.time));
+        closeDrawer();
+      });
+    }
+
+    function selectSidebarTab(name) {
+      const showChapters = name === "chapters";
+      if (!tabVideos || !tabChapters || !panelVideos || !panelChapters) return;
+
+      tabVideos.setAttribute("aria-selected", String(!showChapters));
+      tabChapters.setAttribute("aria-selected", String(showChapters));
+      panelVideos.hidden = showChapters;
+      panelChapters.hidden = !showChapters;
+    }
+
+    if (tabVideos && tabChapters) {
+      tabVideos.addEventListener("click", () => selectSidebarTab("videos"));
+      tabChapters.addEventListener("click", () => selectSidebarTab("chapters"));
+    }
+
+    videoEl.addEventListener("loadedmetadata", () => {
+      videoEl.classList.add("has-video");
+      videoEl.playbackRate = Number(speedSelect.value);
+      if (pendingSeek !== null) {
+        const duration = getDuration();
+        videoEl.currentTime = Math.min(pendingSeek, duration || pendingSeek);
+        pendingSeek = null;
+      }
+      updateTime();
+      updateActiveChapter();
+    });
+
+    videoEl.addEventListener("canplay", () => {
+      videoEl.classList.add("has-video");
+    });
+
+    videoEl.addEventListener("error", () => {
+      videoEl.classList.remove("has-video");
+      syncPlayState();
+    });
+
+    videoEl.addEventListener("play", syncPlayState);
+    videoEl.addEventListener("pause", syncPlayState);
+    videoEl.addEventListener("volumechange", syncVolumeUI);
+    videoEl.addEventListener("timeupdate", () => {
+      updateTime();
+      updateActiveChapter();
+      const duration = getDuration();
+      updateSidebarProgress(duration ? Math.min(1, videoEl.currentTime / duration) : 0);
+    });
+    videoEl.addEventListener("ended", () => {
+      updateSidebarProgress(1);
+      syncPlayState();
+    });
+
+    syncVolumeUI();
+    syncPlayState();
+
+    const avatarBtn = document.getElementById("avatar-btn");
+    const avatarMenu = document.getElementById("avatar-menu");
+
+    function closeAvatarMenu() {
+      avatarMenu.hidden = true;
+      avatarBtn.setAttribute("aria-expanded", "false");
+    }
+
+    avatarBtn.addEventListener("click", () => {
+      const isOpen = avatarBtn.getAttribute("aria-expanded") === "true";
+      avatarMenu.hidden = isOpen;
+      avatarBtn.setAttribute("aria-expanded", String(!isOpen));
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!avatarMenu.hidden && !event.target.closest(".avatar-wrap")) {
+        closeAvatarMenu();
+      }
+    });
+
+    const menuBtn = document.getElementById("menu-btn");
+    const sidebar = document.getElementById("sidebar");
+    const sidebarClose = document.getElementById("sidebar-close");
+    const scrim = document.getElementById("scrim");
+
+    function openDrawer() {
+      closeAvatarMenu();
+      sidebar.classList.add("is-open");
+      scrim.hidden = false;
+      menuBtn.setAttribute("aria-expanded", "true");
+      document.body.classList.add("drawer-open");
+    }
+
+    function closeDrawer() {
+      sidebar.classList.remove("is-open");
+      scrim.hidden = true;
+      menuBtn.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("drawer-open");
+    }
+
+    menuBtn.addEventListener("click", () => {
+      if (sidebar.classList.contains("is-open")) {
+        closeDrawer();
+      } else {
+        openDrawer();
+      }
+    });
+
+    sidebarClose.addEventListener("click", closeDrawer);
+    scrim.addEventListener("click", closeDrawer);
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeAvatarMenu();
+        closeDrawer();
+        return;
+      }
+
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+      const target = event.target;
+      if (target instanceof HTMLElement && target.closest("input, textarea, select, [contenteditable='true']")) return;
+      if (contentEl.hidden) return;
+
+      const isButton = target instanceof HTMLElement && target.closest("button, a");
+      const isSpace = event.code === "Space" || event.key === " ";
+      if (isButton && isSpace) return;
+
+      if (isSpace) {
+        event.preventDefault();
+        togglePlay();
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        seekBy(-10);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        seekBy(10);
+      } else if (event.key.toLowerCase() === "f") {
+        event.preventDefault();
+        toggleFullscreen();
+      } else if (event.key.toLowerCase() === "m") {
+        event.preventDefault();
+        toggleMute();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 900) closeDrawer();
+    });
+
+    renderList();
+  </script>
+
+  <script>
+    (() => {
+      const mobileList = document.getElementById("mobile-video-list");
+      const sidebarList = document.getElementById("video-list");
+      const seeAll = document.getElementById("mobile-library-all");
+      const menuButton = document.getElementById("menu-btn");
+
+      if (!mobileList || !sidebarList || !seeAll || !menuButton) return;
+
+      function syncMobileList() {
+        const scrollLeft = mobileList.scrollLeft;
+        mobileList.innerHTML = sidebarList.innerHTML;
+        mobileList.scrollLeft = scrollLeft;
+      }
+
+      new MutationObserver(syncMobileList).observe(sidebarList, {
+        childList: true,
+        subtree: true
+      });
+
+      new MutationObserver(() => {
+        sidebarList.querySelectorAll(".video-item").forEach((source) => {
+          const id = source.dataset.id;
+          const fill = source.querySelector(".video-progress-fill");
+          const target = mobileList.querySelector(`.video-item[data-id="${id}"] .video-progress-fill`);
+          if (fill && target) target.style.width = fill.style.width;
+        });
+      }).observe(sidebarList, {
+        attributes: true,
+        subtree: true,
+        attributeFilter: ["style"]
+      });
+
+      syncMobileList();
+
+      mobileList.addEventListener("click", (event) => {
+        const button = event.target.closest(".video-item");
+        if (!button) return;
+
+        const source = sidebarList.querySelector(`.video-item[data-id="${button.dataset.id}"]`);
+        if (source) source.click();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      seeAll.addEventListener("click", () => menuButton.click());
+    })();
+  </script>
+</body>
+</html>
